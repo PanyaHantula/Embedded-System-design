@@ -15,23 +15,16 @@
 2. พิมพ์ค้นหา `PlatformIO` แล้วเลือก **PlatformIO IDE** (ผู้พัฒนา PlatformIO)
 3. กดปุ่ม **Install** แล้วรอจนติดตั้งเสร็จ (อาจต้อง Reload VS Code)
 
-![Install PlatformIO IDE](docs/images/01-install-extension.png)
-
 ### ขั้นที่ 4–5: เปิด PIO Home และไปที่ Platforms
 
 4. คลิกไอคอน **PlatformIO** (รูปหัวมด) ที่แถบด้านซ้าย หน้า **PIO Home** จะเปิดขึ้นมา
 5. เลือกเมนู **Platforms**
-
-![PIO Home](docs/images/02-pio-home-platforms.png)
 
 ### ขั้นที่ 6–8: ติดตั้ง Platform Espressif 32
 
 6. ไปที่แท็บ **Embedded** แล้วพิมพ์ค้นหา `ESP`
 7. คลิกเลือก **Espressif 32**
 8. กด **Install** (ตัวอย่างในเอกสารใช้เวอร์ชัน 6.12.0)
-
-![Search ESP32](docs/images/03-search-esp32.png)
-![Install Espressif 32](docs/images/04-install-espressif32.png)
 
 ---
 
@@ -41,8 +34,6 @@
 
 9. ที่แถบ PlatformIO ด้านซ้าย กด **Create New Project** หรือ
 10. ที่หน้า PIO Home → Quick Access กด **+ New Project**
-
-![Create New Project](docs/images/05-create-project.png)
 
 ในหน้าต่าง **Project Wizard** ให้กรอกข้อมูล:
 
@@ -54,8 +45,6 @@
 | Location | ใช้ค่าเริ่มต้น หรือเอาเครื่องหมายถูก *Use default location* ออกเพื่อเลือกโฟลเดอร์เอง |
 
 กด **Finish** แล้วรอ PlatformIO สร้างโปรเจกต์ (ครั้งแรกจะใช้เวลาดาวน์โหลด toolchain สักพัก)
-
-![Project Wizard](docs/images/06-project-wizard.png)
 
 เมื่อเสร็จแล้วจะได้โครงสร้างโปรเจกต์ และไฟล์ `src/main.cpp` เริ่มต้น:
 
@@ -80,8 +69,6 @@ int myFunction(int x, int y) {
 }
 ```
 
-![main.cpp](docs/images/07-main-cpp.png)
-
 > **หมายเหตุ:** ใน PlatformIO ต้องมี `#include <Arduino.h>` ทุกครั้ง และฟังก์ชันที่เรียกใช้ก่อนนิยามต้องประกาศ prototype ไว้ด้านบน (ต่างจาก Arduino IDE)
 
 ---
@@ -95,20 +82,13 @@ int myFunction(int x, int y) {
 13. พิมพ์ค้นหา `TFT_eSPI`
 14. เลือก **TFT_eSPI by Bodmer** → กด **Add to Project** → เลือกโปรเจกต์ที่สร้างไว้ (ตัวอย่างใช้เวอร์ชัน 2.5.43)
 
-![Libraries](docs/images/08-libraries-search.png)
-![TFT_eSPI Add to Project](docs/images/09-tft-espi-add.png)
-
 ### ขั้นที่ 15: ตรวจสอบการติดตั้ง
 
 15. ไลบรารีจะถูกดาวน์โหลดไว้ที่ `.pio/libdeps/esp32dev/TFT_eSPI`
 
-![libdeps](docs/images/10-tft-espi-libdeps.png)
-
 ### ขั้นที่ 16: ติดตั้ง XPT2046_Touchscreen
 
 16. ค้นหา `xpt2046` แล้วเลือก **XPT2046_Touchscreen by Paul Stoffregen** → **Add to Project**
-
-![XPT2046](docs/images/11-xpt2046.png)
 
 ### ตรวจสอบ `platformio.ini`
 
@@ -124,8 +104,6 @@ lib_deps =
     bodmer/TFT_eSPI@^2.5.43
     paulstoffregen/XPT2046_Touchscreen@0.0.0-alpha+sha.26b691b2c8
 ```
-
-![platformio.ini](docs/images/12-platformio-ini.png)
 
 ---
 
@@ -192,32 +170,12 @@ lib_deps =
 #define USE_HSPI_PORT                  // จอใช้ HSPI
 ```
 
-### สรุปขาที่ใช้บน CYD
-
-| สัญญาณ | จอ TFT (HSPI) | ทัชสกรีน XPT2046 |
-|---|---|---|
-| MISO | 12 | 39 (T_OUT) |
-| MOSI | 13 | 32 (T_DIN) |
-| SCLK | 14 | 25 (T_CLK) |
-| CS | 15 | 33 (T_CS) |
-| DC | 2 | – |
-| IRQ | – | 36 (T_IRQ) |
-| Backlight | 21 | – |
-| RST | -1 (ใช้ร่วมกับ EN ของบอร์ด) | – |
-
-![User_Setup.h part 1](docs/images/13-user-setup-1.png)
-![User_Setup.h part 2](docs/images/14-user-setup-2.png)
-![User_Setup.h part 3](docs/images/15-user-setup-3.png)
-
----
 
 ## ส่วนที่ 5: ติดตั้ง LVGL และไฟล์ Config
 
 ### ขั้นที่ 17: ติดตั้ง LVGL
 
 17. ที่หน้า Libraries ค้นหา `lvgl` → เลือก **lvgl by LVGL** → **Add to Project**
-
-![LVGL](docs/images/17-lvgl.png)
 
 ### เตรียมไฟล์ Config
 
@@ -228,8 +186,6 @@ lib_deps =
 | `User_Setup.h` | `.pio/libdeps/esp32dev/TFT_eSPI/User_Setup.h` (แทนที่ไฟล์เดิม) |
 | `lv_conf.h` | `.pio/libdeps/esp32dev/lv_conf.h` (ระดับเดียวกับโฟลเดอร์ไลบรารี `lvgl`) |
 | `main.cpp` | `src/main.cpp` (แทนที่ไฟล์เดิม) |
-
-![Config files](docs/images/16-config-files.png)
 
 > **สำคัญ:** เวอร์ชันของไลบรารี `lvgl` ต้องตรงกับเวอร์ชันของ `lv_conf.h` ที่ใช้ แนะนำให้ระบุเวอร์ชันใน `lib_deps` ให้ชัดเจน
 
@@ -264,20 +220,6 @@ uint32_t draw_buf[DRAW_BUF_SIZE / 4];
 // ...
 ```
 
-![Example](docs/images/18-example.png)
-
-### Build / Upload / Monitor
-
-ใช้ปุ่มที่แถบสถานะด้านล่างของ VS Code หรือคำสั่ง PlatformIO CLI:
-
-| การทำงาน | ปุ่ม | คำสั่ง |
-|---|---|---|
-| Build | ✓ | `pio run` |
-| Upload | → | `pio run -t upload` |
-| Serial Monitor | 🔌 | `pio device monitor` |
-| Clean | 🗑 | `pio run -t clean` |
-
----
 
 ## โครงสร้างโปรเจกต์
 
@@ -302,61 +244,3 @@ ESP32_PlatformIO_Demo/
 
 ---
 
-## ข้อแนะนำเมื่อเก็บโปรเจกต์ไว้บน GitHub
-
-โฟลเดอร์ `.pio/` ถูกใส่ไว้ใน `.gitignore` โดยอัตโนมัติ ไฟล์ `User_Setup.h` และ `lv_conf.h` ที่แก้ไขไว้ข้างในจึง **จะไม่ถูก commit** และจะหายไปเมื่อ clone โปรเจกต์ไปเครื่องอื่นหรือสั่ง Clean
-
-ทางเลือกที่ทำให้โปรเจกต์ build ได้ทันทีหลัง clone คือย้ายการตั้งค่าไปไว้ใน `platformio.ini` และ `include/`:
-
-```ini
-[env:esp32dev]
-platform = espressif32
-board = esp32dev
-framework = arduino
-monitor_speed = 115200
-lib_deps =
-    bodmer/TFT_eSPI@^2.5.43
-    paulstoffregen/XPT2046_Touchscreen@0.0.0-alpha+sha.26b691b2c8
-    lvgl/lvgl                      ; ระบุเวอร์ชันให้ตรงกับ lv_conf.h
-build_flags =
-    ; --- LVGL: อ่าน lv_conf.h จากโฟลเดอร์ include/ ---
-    -D LV_CONF_INCLUDE_SIMPLE
-    -I include
-    ; --- TFT_eSPI: ใช้ค่าจากตรงนี้แทน User_Setup.h ---
-    -D USER_SETUP_LOADED=1
-    -D ILI9341_2_DRIVER=1
-    -D TFT_WIDTH=240
-    -D TFT_HEIGHT=320
-    -D TFT_BL=21
-    -D TFT_BACKLIGHT_ON=HIGH
-    -D TFT_MISO=12
-    -D TFT_MOSI=13
-    -D TFT_SCLK=14
-    -D TFT_CS=15
-    -D TFT_DC=2
-    -D TFT_RST=-1
-    -D USE_HSPI_PORT=1
-    -D LOAD_GLCD=1
-    -D LOAD_FONT2=1
-    -D LOAD_FONT4=1
-    -D LOAD_FONT6=1
-    -D LOAD_FONT7=1
-    -D LOAD_FONT8=1
-    -D LOAD_GFXFF=1
-    -D SMOOTH_FONT=1
-    -D SPI_FREQUENCY=55000000
-    -D SPI_READ_FREQUENCY=20000000
-    -D SPI_TOUCH_FREQUENCY=2500000
-```
-
-แล้ววาง `lv_conf.h` ไว้ที่ `include/lv_conf.h` แทน
-
----
-
-## อ้างอิง
-
-- [PlatformIO Documentation](https://docs.platformio.org/)
-- [PlatformIO Project Configuration File](https://docs.platformio.org/page/projectconf.html)
-- [TFT_eSPI (Bodmer)](https://github.com/Bodmer/TFT_eSPI)
-- [XPT2046_Touchscreen (Paul Stoffregen)](https://github.com/PaulStoffregen/XPT2046_Touchscreen)
-- [LVGL](https://github.com/lvgl/lvgl)
